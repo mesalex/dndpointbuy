@@ -156,7 +156,7 @@ def render_shell(title: str, desc: str, canonical: str, body_html: str, schema_j
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p><strong>dndpointbuy.com</strong> — Independent D&amp;D 5e &amp; 2024 character ability score utility. | <a href="/">Open Calculator</a> | <a href="/sitemap.xml">Sitemap</a> | <a href="/llms.txt">llms.txt</a></p>
+      <p><strong>dndpointbuy.com</strong> — Independent D&amp;D 5e &amp; 2024 character ability score utility. | <a href="/">Calculator</a> | <a href="/about/">About</a> | <a href="/privacy/">Privacy</a> | <a href="/contact/">Contact</a> | <a href="/sitemap.xml">Sitemap</a> | <a href="/llms.txt">llms.txt</a></p>
     </div>
   </footer>
 </body>
@@ -294,20 +294,40 @@ def build_all():
           <article class="card">
             <h3>Why This Spread Works</h3>
             <p>{info['why']}</p>
+            <p>In both the 2014 5e rules and the 2024 Player's Handbook, keeping your primary ability at 17 at Level 1 sets up an immediate +1 half-feat at Level 4 to reach 18 (+4 modifier) without falling behind on feat progression.</p>
           </article>
           <article class="card">
-            <h3>Alternative Variant</h3>
+            <h3>Alternative Variant &amp; Level 4–8 Plan</h3>
             <p>{info['alt']}</p>
+            <p>At Level 4, prioritize a +1 half-feat in your primary stat, then push your primary score to 20 at Level 8 or take War Caster / Resilient (CON) if you concentrate on key spells. Compare this against the <a href="/guides/point-buy-vs-standard-array/">Standard Array (15/14/13/12/10/8)</a> or inspect the <a href="/guides/point-buy-chart/">8–15 Cost Chart</a>.</p>
           </article>
         </div>
+        <article class="card">
+          <h3>Ruleset &amp; Editorial Verification</h3>
+          <p><strong>Sources:</strong> D&amp;D 5e System Reference Document (SRD 5.1) &amp; 2024 Player's Handbook Origin ASI rules (+2/+1 or +1/+1/+1). <strong>Last Updated:</strong> November 28, 2026.</p>
+        </article>
         """
+        short_title = f"{cls.title()} Point Buy 5e & 2024 — dndpointbuy.com"
         write_page(f"/builds/{cls}/index.html", render_shell(
-            f"{info['title']} — dndpointbuy.com",
+            short_title,
             f"Best {cls.title()} Point Buy 5e & 2024 ability score array ({info['asi']}). Load directly into our free 27-point calculator.",
             f"{DOMAIN}/builds/{cls}/",
             body,
         ))
         urls.append(f"{DOMAIN}/builds/{cls}/")
+
+    # 2b. Trust & Policy Pages (About, Privacy, Contact)
+    trust_pages = [
+        ("/about/", "About Us — dndpointbuy.com", "About dndpointbuy.com",
+         "<article class='card'><h2>Methodology &amp; Ruleset Accuracy</h2><p>dndpointbuy.com is an independent tabletop RPG utility built for D&amp;D 5e (2014) and D&amp;D 2024 players and Dungeon Masters. Every calculation follows the official 27-point budget, 8–15 base score cost table, and 2024 Background Origin ASI rules (+2/+1 or +1/+1/+1). Not affiliated with Wizards of the Coast.</p></article>"),
+        ("/privacy/", "Privacy Policy — dndpointbuy.com", "Privacy Policy",
+         "<article class='card'><h2>Zero-Tracking Client-Side Calculator</h2><p>All ability score calculations run locally in your browser. We do not require accounts or store character sheets on our servers. Shareable build URLs encode stats in query parameters only. Standard server access logs and third-party analytics/ad partners (such as Google Analytics or AdSense/Adsterra, if enabled) may use cookies subject to your browser settings.</p></article>"),
+        ("/contact/", "Contact Us — dndpointbuy.com", "Contact dndpointbuy.com",
+         "<article class='card'><h2>Feedback &amp; Corrections</h2><p>Spotted a ruleset edge case or want to suggest a new class preset? Reach us via our open-source repository at <a href='https://github.com/mesalex/dndpointbuy'>github.com/mesalex/dndpointbuy</a> or email <strong>hello@dndpointbuy.com</strong>.</p></article>"),
+    ]
+    for path, t, h1, b in trust_pages:
+        write_page(f"{path}index.html", render_shell(t, f"{h1} — dndpointbuy.com", f"{DOMAIN}{path}", f"<section class='hero'><h1>{h1}</h1></section>{b}"))
+        urls.append(f"{DOMAIN}{path}")
 
     # 3. sitemap.xml + robots.txt + llms.txt
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
