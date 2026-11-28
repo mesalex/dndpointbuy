@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D&amp;D Point Buy Calculator (5e &amp; 2024 Rules) — Free 27-Point Tool</title>
+  <meta name="description" content="Fast, free D&D 5e and 2024 Point Buy Calculator. Spend 27 points from 8 to 15, apply Background/Racial +2/+1 bonuses, load 12 class presets, and share your build URL." />
+  <link rel="canonical" href="https://dndpointbuy.com/" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "D&D Point Buy Calculator",
+    "url": "https://dndpointbuy.com/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free D&D 5e and 2024 27-point buy ability score calculator with Background/Racial ASI, class presets, and shareable build links."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many points do you get in D&D 5e and 2024 Point Buy?",
+        "acceptedAnswer": { "@type": "Answer", "text": "You get 27 points to spend across six ability scores (Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma), with every score starting at 8 (cost 0) and capped at 15 (cost 9) before Background or Racial bonuses." }
+      },
+      {
+        "@type": "Question",
+        "name": "What changed in D&D 2024 Point Buy rules?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The 27-point budget and 8–15 cost table remain identical in D&D 2024, but your +2/+1 (or +1/+1/+1) Ability Score Increases now come from your Background instead of your Species." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the Standard Array equal 27 points in Point Buy?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Standard Array (15, 14, 13, 12, 10, 8) costs 9 + 7 + 5 + 4 + 2 + 0 = 27 points." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="/"><span>D&amp;D</span>PointBuy.com</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/">Calculator</a>
+        <a href="/rules/2024-point-buy/">2024 Rules</a>
+        <a href="/guides/point-buy-vs-standard-array/">vs Standard Array</a>
+        <a href="/guides/point-buy-chart/">Cost Chart</a>
+        <a href="#class-builds">Class Builds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>D&amp;D Point Buy Calculator (5e &amp; 2024)</h1>
+      <p>Allocate your 27-point budget from 8 to 15, add 2024 Background or 5e Racial bonuses (+2/+1), and export your legal ability array in one click.</p>
+    </section>
+
+    <section class="calc-card" aria-label="Point Buy Calculator">
+      <div class="toolbar">
+        <div class="budget-pill">
+          <span>Points Remaining:</span>
+          <span id="points-remaining" class="budget-num">0 / 27</span>
+        </div>
+        <div class="controls-group">
+          <select id="ruleset-select" aria-label="Ruleset">
+            <option value="2024">D&amp;D 2024 (Background ASI)</option>
+            <option value="5e">D&amp;D 5e (Racial ASI)</option>
+            <option value="custom">Custom / Homebrew</option>
+          </select>
+          <select id="budget-select" aria-label="Point Budget">
+            <option value="27">27 pts (Standard)</option>
+            <option value="24">24 pts (Gritty)</option>
+            <option value="30">30 pts (Heroic)</option>
+            <option value="32">32 pts (High Power)</option>
+          </select>
+          <select id="preset-select" aria-label="Load Class Preset">
+            <option value="">Load Class Preset...</option>
+            <option value="standard_array">Standard Array (15/14/13/12/10/8)</option>
+            <option value="paladin">Paladin (+2 STR, +1 CHA)</option>
+            <option value="wizard">Wizard (+2 INT, +1 CON)</option>
+            <option value="fighter">Fighter (+2 STR, +1 CON)</option>
+            <option value="rogue">Rogue (+2 DEX, +1 CON)</option>
+            <option value="cleric">Cleric (+2 WIS, +1 CON)</option>
+            <option value="bard">Bard (+2 CHA, +1 DEX)</option>
+            <option value="barbarian">Barbarian (+2 STR, +1 CON)</option>
+            <option value="warlock">Warlock (+2 CHA, +1 CON)</option>
+            <option value="sorcerer">Sorcerer (+2 CHA, +1 CON)</option>
+            <option value="ranger">Ranger (+2 DEX, +1 WIS)</option>
+            <option value="monk">Monk (+2 DEX, +1 WIS)</option>
+            <option value="druid">Druid (+2 WIS, +1 CON)</option>
+          </select>
+        </div>
+      </div>
+
+      <table class="stat-table">
+        <thead>
+          <tr>
+            <th>Ability</th>
+            <th>Base (8–15)</th>
+            <th>ASI Bonus</th>
+            <th>Cost</th>
+            <th>Total</th>
+            <th>Modifier</th>
+          </tr>
+        </thead>
+        <tbody id="calc-rows"></tbody>
+      </table>
+
+      <div class="calc-footer">
+        <span id="calc-status" class="status-msg">Legal 27-point array ready.</span>
+        <div class="controls-group">
+          <button type="button" id="btn-reset" class="btn">Reset All to 8</button>
+          <button type="button" id="btn-copy-link" class="btn">Copy Share Link</button>
+          <button type="button" id="btn-copy-text" class="btn btn-primary">Copy Build Text</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <article class="card">
+        <h2>D&amp;D 5e &amp; 2024 Point Buy Cost Table</h2>
+        <p>Every ability score starts at <strong>8</strong> (0 points) and maxes out at <strong>15</strong> (9 points) before Background or Species/Racial modifiers. Scores of 14 and 15 cost 2 points per step instead of 1.</p>
+        <table class="ref-table">
+          <thead><tr><th>Base Score</th><th>Point Cost</th><th>Modifier</th></tr></thead>
+          <tbody>
+            <tr><td>8</td><td>0 points</td><td>-1</td></tr>
+            <tr><td>9</td><td>1 point</td><td>-1</td></tr>
+            <tr><td>10</td><td>2 points</td><td>+0</td></tr>
+            <tr><td>11</td><td>3 points</td><td>+0</td></tr>
+            <tr><td>12</td><td>4 points</td><td>+1</td></tr>
+            <tr><td>13</td><td>5 points</td><td>+1</td></tr>
+            <tr><td>14</td><td>7 points</td><td>+2</td></tr>
+            <tr><td>15</td><td>9 points</td><td>+2</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2>5e (2014) vs D&amp;D 2024 Rules</h2>
+        <p>Under the <strong>2024 Player's Handbook (5.5e)</strong>, the 27-point pool and 8–15 cap did not change, but <strong>Ability Score Increases moved from Species to Background</strong>. You choose either <strong>+2/+1</strong> or <strong>+1/+1/+1</strong> across three abilities listed by your Origin.</p>
+        <p>That makes <strong>15 / 15 / 15 / 8 / 8 / 8</strong> and <strong>15 / 14 / 14 / 10 / 8 / 8</strong> even stronger for MAD (Multi-Ability Dependent) classes like Paladin, Monk, and Ranger.</p>
+        <p><a href="/rules/2024-point-buy/">Read the full D&amp;D 2024 Point Buy Rules &rarr;</a></p>
+      </article>
+    </div>
+
+    <section id="class-builds" class="card">
+      <h2>Optimal Point Buy Builds by Class</h2>
+      <p>Click any class guide below to see recommended starting arrays, feats, and a 1-click button to load the build straight into the calculator:</p>
+      <div class="build-chips">
+        <a class="chip" href="/builds/paladin/">Paladin</a>
+        <a class="chip" href="/builds/wizard/">Wizard</a>
+        <a class="chip" href="/builds/fighter/">Fighter</a>
+        <a class="chip" href="/builds/rogue/">Rogue</a>
+        <a class="chip" href="/builds/cleric/">Cleric</a>
+        <a class="chip" href="/builds/bard/">Bard</a>
+        <a class="chip" href="/builds/barbarian/">Barbarian</a>
+        <a class="chip" href="/builds/warlock/">Warlock</a>
+        <a class="chip" href="/builds/sorcerer/">Sorcerer</a>
+        <a class="chip" href="/builds/ranger/">Ranger</a>
+        <a class="chip" href="/builds/monk/">Monk</a>
+        <a class="chip" href="/builds/druid/">Druid</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>dndpointbuy.com</strong> — Independent D&amp;D 5e &amp; 2024 character ability score utility. Not affiliated with Wizards of the Coast. | <a href="/sitemap.xml">Sitemap</a> | <a href="/llms.txt">llms.txt</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

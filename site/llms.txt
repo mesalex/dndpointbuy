@@ -1,0 +1,22 @@
+# dndpointbuy.com
+> Free, zero-bloat D&D 5e & 2024 27-Point Buy Calculator with Background/Racial ASI, 12 class presets, and shareable build links.
+
+## Core Tools & Guides
+- [D&D Point Buy Calculator](https://dndpointbuy.com/): Interactive 27-point buy tool (5e & 2024 rules, 8–15 cost table, shareable URLs).
+- [D&D 2024 Point Buy Rules](https://dndpointbuy.com/rules/2024-point-buy/): 2024 PHB Background ASI rules explained.
+- [Point Buy vs Standard Array](https://dndpointbuy.com/guides/point-buy-vs-standard-array/): Math and class comparison.
+- [Point Buy Cost Chart](https://dndpointbuy.com/guides/point-buy-chart/): 8–15 point costs and top legal spreads.
+
+## Class Build Guides
+- [Paladin Point Buy](https://dndpointbuy.com/builds/paladin/): +2 STR, +1 CHA (17 STR, 16 CHA, 14 CON)
+- [Wizard Point Buy](https://dndpointbuy.com/builds/wizard/): +2 INT, +1 CON (17 INT, 15 CON, 14 DEX)
+- [Fighter Point Buy](https://dndpointbuy.com/builds/fighter/): +2 STR, +1 CON (17 STR, 16 CON, 12 DEX)
+- [Rogue Point Buy](https://dndpointbuy.com/builds/rogue/): +2 DEX, +1 CON (17 DEX, 15 CON, 12 INT/WIS)
+- [Cleric Point Buy](https://dndpointbuy.com/builds/cleric/): +2 WIS, +1 CON (17 WIS, 15 CON, 14 STR)
+- [Bard Point Buy](https://dndpointbuy.com/builds/bard/): +2 CHA, +1 DEX (17 CHA, 15 DEX, 14 CON)
+- [Barbarian Point Buy](https://dndpointbuy.com/builds/barbarian/): +2 STR, +1 CON (17 STR, 16 CON, 14 DEX)
+- [Warlock Point Buy](https://dndpointbuy.com/builds/warlock/): +2 CHA, +1 CON (17 CHA, 15 CON, 14 DEX)
+- [Sorcerer Point Buy](https://dndpointbuy.com/builds/sorcerer/): +2 CHA, +1 CON (17 CHA, 15 CON, 14 DEX)
+- [Ranger Point Buy](https://dndpointbuy.com/builds/ranger/): +2 DEX, +1 WIS (17 DEX, 16 WIS, 14 CON)
+- [Monk Point Buy](https://dndpointbuy.com/builds/monk/): +2 DEX, +1 WIS (17 DEX, 16 WIS, 14 CON)
+- [Druid Point Buy](https://dndpointbuy.com/builds/druid/): +2 WIS, +1 CON (17 WIS, 15 CON, 14 DEX)

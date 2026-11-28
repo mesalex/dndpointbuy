@@ -1,0 +1,89 @@
+{
+  "domain": "https://dndpointbuy.com",
+  "zero_overlap_pages": [
+    {
+      "path": "/",
+      "primary_keyword": "dnd point buy calculator",
+      "secondary_keywords": ["5e point buy calculator", "dnd 2024 point buy calculator", "27 point buy calculator"],
+      "type": "tool_hub"
+    },
+    {
+      "path": "/rules/2024-point-buy/",
+      "primary_keyword": "dnd 2024 point buy rules",
+      "secondary_keywords": ["5.5e point buy", "2024 phb point buy background asi"],
+      "type": "guide"
+    },
+    {
+      "path": "/guides/point-buy-vs-standard-array/",
+      "primary_keyword": "point buy vs standard array",
+      "secondary_keywords": ["dnd 5e point buy or standard array", "standard array cost in point buy"],
+      "type": "comparison"
+    },
+    {
+      "path": "/guides/point-buy-chart/",
+      "primary_keyword": "dnd 5e point buy chart",
+      "secondary_keywords": ["point buy cost table 8 to 15", "dnd ability score cost"],
+      "type": "reference"
+    },
+    {
+      "path": "/builds/paladin/",
+      "primary_keyword": "paladin point buy 5e",
+      "preset": {"str": 15, "dex": 10, "con": 14, "int": 8, "wis": 10, "cha": 15, "bstr": 2, "bcha": 1}
+    },
+    {
+      "path": "/builds/wizard/",
+      "primary_keyword": "wizard point buy 5e",
+      "preset": {"str": 8, "dex": 14, "con": 14, "int": 15, "wis": 12, "cha": 8, "bint": 2, "bcon": 1}
+    },
+    {
+      "path": "/builds/fighter/",
+      "primary_keyword": "fighter point buy 5e",
+      "preset": {"str": 15, "dex": 12, "con": 15, "int": 8, "wis": 12, "cha": 8, "bstr": 2, "bcon": 1}
+    },
+    {
+      "path": "/builds/rogue/",
+      "primary_keyword": "rogue point buy 5e",
+      "preset": {"str": 8, "dex": 15, "con": 14, "int": 12, "wis": 12, "cha": 10, "bdex": 2, "bcon": 1}
+    },
+    {
+      "path": "/builds/cleric/",
+      "primary_keyword": "cleric point buy 5e",
+      "preset": {"str": 14, "dex": 10, "con": 14, "int": 8, "wis": 15, "cha": 10, "bwis": 2, "bcon": 1}
+    },
+    {
+      "path": "/builds/bard/",
+      "primary_keyword": "bard point buy 5e",
+      "preset": {"str": 8, "dex": 14, "con": 14, "int": 10, "wis": 10, "cha": 15, "bcha": 2, "bdex": 1}
+    },
+    {
+      "path": "/builds/barbarian/",
+      "primary_keyword": "barbarian point buy 5e",
+      "preset": {"str": 15, "dex": 14, "con": 15, "int": 8, "wis": 10, "cha": 8, "bstr": 2, "bcon": 1}
+    },
+    {
+      "path": "/builds/warlock/",
+      "primary_keyword": "warlock point buy 5e",
+      "preset": {"str": 8, "dex": 14, "con": 14, "int": 10, "wis": 10, "cha": 15, "bcha": 2, "bcon": 1}
+    },
+    {
+      "path": "/builds/sorcerer/",
+      "primary_keyword": "sorcerer point buy 5e",
+      "preset": {"str": 8, "dex": 14, "con": 14, "int": 10, "wis": 10, "cha": 15, "bcha": 2, "bcon": 1}
+    },
+    {
+      "path": "/builds/ranger/",
+      "primary_keyword": "ranger point buy 5e",
+      "preset": {"str": 8, "dex": 15, "con": 14, "int": 10, "wis": 15, "cha": 8, "bdex": 2, "bwis": 1}
+    },
+    {
+      "path": "/builds/monk/",
+      "primary_keyword": "monk point buy 5e",
+      "preset": {"str": 8, "dex": 15, "con": 14, "int": 8, "wis": 15, "cha": 10, "bdex": 2, "bwis": 1}
+    },
+    {
+      "path": "/builds/druid/",
+      "primary_keyword": "druid point buy 5e",
+      "preset": {"str": 8, "dex": 14, "con": 14, "int": 10, "wis": 15, "cha": 10, "bwis": 2, "bcon": 1}
+    }
+  ]
+}
