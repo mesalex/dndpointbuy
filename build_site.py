@@ -263,7 +263,10 @@ def build_all():
     ))
     urls.append(f"{DOMAIN}/guides/point-buy-chart/")
 
-    # 2. 12 Class Build Pages
+    # 2. 12 Class Build Pages (with Phase 1 sibling cross-link mesh)
+    all_class_chips = "".join(
+        f'<a class="chip" href="/builds/{c}/">{c.title()}</a>' for c in CLASS_DATA
+    )
     for cls, info in CLASS_DATA.items():
         p = info["preset"]
         q = "&".join(f"{k}={v}" for k, v in p.items())
@@ -303,6 +306,10 @@ def build_all():
           </article>
         </div>
         <article class="card">
+          <h3>Explore Other 2024 Class Point Buy Builds</h3>
+          <div class="build-chips">{all_class_chips}</div>
+        </article>
+        <article class="card">
           <h3>Ruleset &amp; Editorial Verification</h3>
           <p><strong>Sources:</strong> D&amp;D 5e System Reference Document (SRD 5.1) &amp; 2024 Player's Handbook Origin ASI rules (+2/+1 or +1/+1/+1). <strong>Last Updated:</strong> November 28, 2026.</p>
         </article>
@@ -316,7 +323,11 @@ def build_all():
         ))
         urls.append(f"{DOMAIN}/builds/{cls}/")
 
-    # 2b. Trust & Policy Pages (About, Privacy, Contact)
+    # 2b. /builds/ Hub + Trust & Policy Pages
+    builds_hub_body = f"<section class='hero'><h1>All 12 D&amp;D 5e &amp; 2024 Class Point Buy Builds</h1><p>Compare optimal 27-point starting arrays across all 12 core classes.</p></section><article class='card'><h2>Select Your Class</h2><div class='build-chips'>{all_class_chips}</div></article>"
+    write_page("/builds/index.html", render_shell("All 12 D&D Class Point Buy Builds — dndpointbuy.com", "Optimal 27-point buy builds for all 12 D&D 5e & 2024 classes.", f"{DOMAIN}/builds/", builds_hub_body))
+    urls.append(f"{DOMAIN}/builds/")
+
     trust_pages = [
         ("/about/", "About Us — dndpointbuy.com", "About dndpointbuy.com",
          "<article class='card'><h2>Methodology &amp; Ruleset Accuracy</h2><p>dndpointbuy.com is an independent tabletop RPG utility built for D&amp;D 5e (2014) and D&amp;D 2024 players and Dungeon Masters. Every calculation follows the official 27-point budget, 8–15 base score cost table, and 2024 Background Origin ASI rules (+2/+1 or +1/+1/+1). Not affiliated with Wizards of the Coast.</p></article>"),
